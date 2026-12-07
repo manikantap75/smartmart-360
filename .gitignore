@@ -1,0 +1,43 @@
+# Environment & Secrets
+.env
+*.env.local
+.env.*.local
+!*.env.example
+*.pem
+*.key
+wallet/
+Wallet_*.zip
+
+# Node & pnpm
+node_modules/
+.pnpm-store/
+dist/
+build/
+.vite/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Logs & Uploads
+logs/
+*.log
+uploads/*
+!uploads/.gitkeep
+
+# Docker / Oracle / Keycloak temp volumes
+oracle-data/
+keycloak-data/
+
+# Testing & IDEs
+playwright-report/
+test-results/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

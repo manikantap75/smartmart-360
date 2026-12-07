@@ -1,0 +1,24 @@
+{
+  "name": "smartmart-360",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmartMart 360 - Intelligent Retail Management and Customer Assistance Platform (React, TypeScript, NestJS, Oracle DB, Keycloak, Python ETL, Snowflake)",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "dev:api": "pnpm --filter @smartmart/backend-api start:dev",
+    "dev:admin": "pnpm --filter @smartmart/admin-web dev",
+    "dev:staff": "pnpm --filter @smartmart/employee-web dev",
+    "dev:shop": "pnpm --filter @smartmart/customer-web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,css,md}\" \"packages/**/*.{ts,tsx,md}\""
+  }
+}
