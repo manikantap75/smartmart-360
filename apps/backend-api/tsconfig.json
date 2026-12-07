@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "paths": {
+      "@smartmart/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@smartmart/validation": ["../../packages/validation/src/index.ts"]
+    }
+  }
+}

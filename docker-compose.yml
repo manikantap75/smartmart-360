@@ -16,6 +16,21 @@ services:
       timeout: 5s
       retries: 20
 
+  liquibase:
+    build: ./database
+    container_name: smartmart-liquibase
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+    command:
+      - --search-path=/liquibase
+      - --changelog-file=changelog/db.changelog-master.xml
+      - --url=jdbc:oracle:thin:@oracle-db:1521/FREEPDB1
+      - --username=${ORACLE_USER:-smartmart_app}
+      - --password=${ORACLE_PASSWORD:-SmartMart_Dev_ChangeMe_2026}
+      - update
+    restart: "no"
+
   keycloak-db:
     image: postgres:16-alpine
     container_name: smartmart-keycloak-db
