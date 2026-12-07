@@ -1,11 +1,7 @@
 {
   "name": "SmartMart 360 Cloud Workspace",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:20",
-  "features": {
-    "ghcr.io/devcontainers/features/python:1": { "version": "3.11" },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
-  "postCreateCommand": "corepack enable && corepack prepare pnpm@9.12.0 --activate",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "corepack enable && corepack prepare pnpm@9.12.0 --activate || npm install -g pnpm@9.12.0",
   "forwardPorts": [3000, 5173, 5174, 5175, 8080],
   "portsAttributes": {
     "3000": { "label": "NestJS Backend API & Swagger" },
